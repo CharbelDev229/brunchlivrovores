@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brunch-green:    #17A34A;
+  --brunch-greenDark:#15803D;
+  --brunch-yellow:   #E9EC17;
+  --brunch-gold:     #E9EC17;
+  --brunch-cream:    #FAFAFA;
+  --brunch-dark:     #111827;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brunch-cream text-brunch-dark font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+
+  ::selection {
+    background-color: #17A34A;
+    color: #FAFAFA;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111827;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #EAB308;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-brunch-green hover:bg-brunch-greenDark
+           text-white font-semibold px-7 py-3.5 rounded-full transition-all
+           duration-300 shadow-green-glow hover:shadow-none text-sm tracking-wide;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-brunch-gold text-brunch-gold
+           hover:bg-brunch-gold hover:text-brunch-dark font-semibold px-7 py-3.5
+           rounded-full transition-all duration-300 text-sm tracking-wide;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl font-bold leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-brunch-muted font-sans text-lg leading-relaxed;
+  }
+
+  .card {
+    @apply bg-white rounded-3xl shadow-card hover:shadow-card-hover
+           transition-all duration-300 overflow-hidden;
+  }
+
+  .gold-divider {
+    @apply w-16 h-1 bg-brunch-gold rounded-full;
+  }
+
+  .glass-dark {
+    @apply bg-brunch-dark/70 backdrop-blur-md border border-brunch-cream/10;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #EAB308, #FDE047, #EAB308);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-texture {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23EAB308' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 1rem)); }
+  }
+
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+  }
+
+  .pause-animation {
+    animation-play-state: paused;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+}
+
+/* Custom styles for React Phone Number Input */
+.phone-input-custom .PhoneInputInput {
+  outline: none !important;
+  border: none !important;
+  background: transparent !important;
+  width: 100%;
+}
+.phone-input-custom .PhoneInputCountry {
+  margin-right: 12px;
+}
